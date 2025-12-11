@@ -3,6 +3,7 @@ import { Komment } from './pages/Komment'
 import { Poszt } from './pages/Poszt'
 import { Egykomment } from './pages/Egykomment'
 import { UjKomment } from './pages/UjKomment'
+import { ModKomment } from './pages/ModKomment'
 
 import './App.css'
 
@@ -24,6 +25,7 @@ export const App = () => {
         <Route path="/" element={<Komment />} />
         <Route path="/post" element={<Poszt />} />
         <Route path="/comment-new" element={<UjKomment />} />
+        <Route path="/comment-mod/:commentId" element={<ModKomment />} />
         <Route path="/comment/:commentId" element={<Egykomment />} />
       </Routes>
     </>

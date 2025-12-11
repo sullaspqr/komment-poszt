@@ -1,30 +1,33 @@
 import { useNavigate } from "react-router-dom";
+import axios from 'axios';
 import '../App.css'
 export const UjKomment = () => {
     const navigate = useNavigate();
 
     return (
         <div className="p-5 content bg-whitesmoke text-center">
-            <h2>ÚJ komment</h2>
+            <h2>Új komment</h2>
         <form
-        onSubmit={(event) =>{
+        onSubmit={async (event) =>{
             event.persist();
             event.preventDefault();
-            fetch(`https://harmadik.sulla.hu/Comment`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
+            try{
+            await axios.post(`https://harmadik.sulla.hu/Comment`, 
+                {
                     name: event.target.name.value,
                     email: event.target.email.value,
                     body: event.target.body.value,
-                }),
-            })
-            .then(() => {
-                    navigate("/");
-                })
-            .catch(console.log)
+                },
+                {
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            }
+            )
+            navigate("/");
+        }   catch(error) {
+            console.log("Hiba az adatok mentése közben: ",error)
+        }
         }}>
             <div className="form-group row pb-3">
                 <label htmlFor="name" className="form-label">Name</label>
